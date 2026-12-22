@@ -1,0 +1,66 @@
+{
+  "functional": "PBE",
+  "a_Al_A": 4.039263091201971,
+  "a_Si_A": 5.469901351698944,
+  "E_Si_diamond_eV_per_atom": -155.37701641699,
+  "forc_conv_thr_Ry_bohr": 0.0005,
+  "results": [
+    {
+      "supercell": "3x3x3 conventional",
+      "sites": 108,
+      "ecutwfc_Ry": 30.0,
+      "kpts": [
+        4,
+        4,
+        4
+      ],
+      "energies_eV": {
+        "perfect": -58045.69636234333,
+        "vacancy": -57507.576927773174,
+        "si_sub": -57663.2171359833,
+        "si_vac_1nn": -57125.140907380104
+      },
+      "E_f_vacancy_eV": 0.6592830669760588,
+      "dE_sol_Si_eV": 0.39609127383931764,
+      "E_b_Si_V_1nn_eV": -0.043205966969253495
+    },
+    {
+      "supercell": "4x4x4 conventional",
+      "sites": 256,
+      "ecutwfc_Ry": 30.0,
+      "kpts": [
+        3,
+        3,
+        3
+      ],
+      "energies_eV": {
+        "perfect": -137589.7987846324,
+        "vacancy": -137051.673802613,
+        "si_sub": -137207.3192830292,
+        "si_vac_1nn": -136669.23502339353
+      },
+      "E_f_vacancy_eV": 0.6648305169364903,
+      "dE_sol_Si_eV": 0.3963665177060989,
+      "E_b_Si_V_1nn_eV": -0.0407223837391939
+    },
+    {
+      "supercell": "3x3x3 conventional",
+      "sites": 108,
+      "ecutwfc_Ry": 40.0,
+      "kpts": [
+        4,
+        4,
+        4
+      ],
+      "energies_eV": {
+        "perfect": -58045.74416499372,
+        "vacancy": -57507.624214223564,
+        "si_sub": -57663.265215645595,
+        "si_vac_1nn": -57125.18848431205
+      },
+      "E_f_vacancy_eV": 0.6593566498413566,
+      "dE_sol_Si_eV": 0.39537164480037745,
+      "E_b_Si_V_1nn_eV": -0.04321943660033867
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "functional": "PBE",
+  "a_Al_A": 4.039263091201971,
+  "a_Si_A": 5.469901351698944,
+  "E_Si_diamond_eV_per_atom": -155.37701648501846,
+  "forc_conv_thr_Ry_bohr": 0.0005,
+  "results": [
+    {
+      "supercell": "3x3x3 conventional",
+      "sites": 108,
+      "ecutwfc_Ry": 30.0,
+      "kpts": [
+        6,
+        6,
+        6
+      ],
+      "energies_eV": {
+        "perfect": -58045.92382953198,
+        "vacancy": -57507.8238542323,
+        "si_sub": -57663.41172419817,
+        "si_vac_1nn": -57125.36614922159
+      },
+      "E_f_vacancy_eV": 0.6377176188252633,
+      "dE_sol_Si_eV": 0.4268641379722169,
+      "E_b_Si_V_1nn_eV": -0.05440032309707021
+    }
+  ]
+}

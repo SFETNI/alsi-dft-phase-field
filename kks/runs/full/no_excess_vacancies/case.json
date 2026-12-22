@@ -1,0 +1,69 @@
+{
+  "arguments": {
+    "diffusion": "KKS",
+    "n": "735",
+    "dt": "0.074",
+    "safety": "0.2",
+    "max_steps": "200000",
+    "t_end": "900.0",
+    "t_start_K": "400.0",
+    "mobility": "1.0",
+    "gamma": "2.15",
+    "misfit": "0.01",
+    "no_excess_vacancies": "True",
+    "sharp": "False",
+    "maps": "40",
+    "reference_solver": "False"
+  },
+  "diffusion": {
+    "D0": null,
+    "QD": null,
+    "HF": 63680
+  },
+  "config": {
+    "nx": 735,
+    "ny": 735,
+    "nz": 1,
+    "dx": 5e-10,
+    "schedule_time": [
+      0,
+      1350
+    ],
+    "schedule_temperature": [
+      400.0,
+      850.0
+    ],
+    "precipitates": "../data/inputs/micro_final.npz",
+    "x_matrix": 0.025,
+    "x_precipitate": 0.99999,
+    "x_equilibrium": -1.0,
+    "material_tables": "../data/inputs/final_export.npz",
+    "c_gamma": 2.15,
+    "c_eps0": 0.01,
+    "c_D": 1.0,
+    "c_Meta": 1.0,
+    "D0": null,
+    "QD": null,
+    "Meta0": 5.6e-08,
+    "QMeta": 110000.0,
+    "alpha": 2.2,
+    "half_width_cells": 2.5,
+    "T_quench": 400.0,
+    "vacancy_sink_distance": 2.5e-07,
+    "diffusion_enhancement_cap": 1000000000.0,
+    "dtime_s": 75,
+    "dtime_max": 1e+30,
+    "dtime_min_divisor": 1000000000000.0,
+    "residual_max": 0.1,
+    "residual_min": 0.0001,
+    "step_factor": 1.25,
+    "max_iterations": 50,
+    "good_step_offset": 0,
+    "n_steps": 200000,
+    "n_map_saves": 40,
+    "n_surface_samples": 500,
+    "surface_sample_last_step": null,
+    "fft_backend": "auto",
+    "fft_threads": 1
+  }
+}

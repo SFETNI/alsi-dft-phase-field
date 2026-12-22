@@ -1,0 +1,149 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Mantina et~al.(2009{\natexlab{a}})Mantina, Wang, Chen, Liu, and
+  Wolverton]{Mantina2009}
+M.~Mantina, Y.~Wang, L.~Q. Chen, Z.~K. Liu, and C.~Wolverton.
+\newblock First principles impurity diffusion coefficients.
+\newblock \emph{Acta Materialia}, 57:\penalty0 4102--4108, 2009{\natexlab{a}}.
+\newblock \doi{10.1016/j.actamat.2009.05.006}.
+
+\bibitem[Simonovic and Sluiter(2009)]{Simonovic2009}
+Darko Simonovic and Marcel H.~F. Sluiter.
+\newblock Impurity diffusion activation energies in {Al} from first principles.
+\newblock \emph{Physical Review B}, 79:\penalty0 054304, 2009.
+\newblock \doi{10.1103/PhysRevB.79.054304}.
+
+\bibitem[Wu et~al.(2016)Wu, Mayeshiba, and Morgan]{Wu2016}
+Henry Wu, Tam Mayeshiba, and Dane Morgan.
+\newblock High-throughput ab-initio dilute solute diffusion database.
+\newblock \emph{Scientific Data}, 3:\penalty0 160054, 2016.
+\newblock \doi{10.1038/sdata.2016.54}.
+
+\bibitem[Liu et~al.(2019)Liu, Papadimitriou, Lin, and LLorca]{Liu2019}
+H.~Liu, I.~Papadimitriou, F.~X. Lin, and J.~LLorca.
+\newblock Precipitation during high temperature aging of {Al-Cu} alloys: A
+  multiscale analysis based on first principles calculations.
+\newblock \emph{Acta Materialia}, 167:\penalty0 121--135, 2019.
+\newblock \doi{10.1016/j.actamat.2019.01.024}.
+
+\bibitem[Gabriel et~al.(2021)Gabriel, Paulson, Duong, Tavazza, Becker,
+  Chaudhuri, and Stan]{Gabriel2021}
+Joshua~J. Gabriel, Noah~H. Paulson, Thien~C. Duong, Francesca Tavazza,
+  Chandler~A. Becker, Santanu Chaudhuri, and Marius Stan.
+\newblock Uncertainty quantification in atomistic modeling of metals and its
+  effect on mesoscale and continuum modeling: A review.
+\newblock \emph{JOM}, 73:\penalty0 149--163, 2021.
+\newblock \doi{10.1007/s11837-020-04436-6}.
+
+\bibitem[Fetni et~al.(2024)Fetni, Delahaye, Sep{\'u}lveda, Duch{\^e}ne,
+  Habraken, and Mertens]{Fetni2024}
+Seifallah Fetni, Jocelyn Delahaye, H{\'e}ctor Sep{\'u}lveda, Laurent
+  Duch{\^e}ne, Anne~Marie Habraken, and Anne Mertens.
+\newblock Extension of a phase-field {KKS} model to predict the microstructure
+  evolution in {LPBF} {AlSi10Mg} alloy submitted to non isothermal processes.
+\newblock \emph{Computational Materials Science}, 244:\penalty0 113197, 2024.
+\newblock \doi{10.1016/j.commatsci.2024.113197}.
+\newblock Preprint arXiv:2407.11580.
+
+\bibitem[Ansara et~al.(1998)Ansara, Dinsdale, and Rand]{COST507}
+I.~Ansara, A.~T. Dinsdale, and M.~H. Rand, editors.
+\newblock \emph{{COST} 507: Thermochemical database for light metal alloys},
+  volume~2 of \emph{EUR 18499 EN}.
+\newblock Office for Official Publications of the European Communities, 1998.
+
+\bibitem[Giannozzi et~al.(2009)]{Giannozzi2009}
+Paolo Giannozzi et~al.
+\newblock {QUANTUM ESPRESSO}: a modular and open-source software project for
+  quantum simulations of materials.
+\newblock \emph{Journal of Physics: Condensed Matter}, 21:\penalty0 395502,
+  2009.
+\newblock \doi{10.1088/0953-8984/21/39/395502}.
+
+\bibitem[Giannozzi et~al.(2017)]{Giannozzi2017}
+Paolo Giannozzi et~al.
+\newblock Advanced capabilities for materials modelling with {Quantum
+  ESPRESSO}.
+\newblock \emph{Journal of Physics: Condensed Matter}, 29:\penalty0 465901,
+  2017.
+\newblock \doi{10.1088/1361-648X/aa8f79}.
+
+\bibitem[Hjorth~Larsen et~al.(2017)]{Larsen2017}
+Ask Hjorth~Larsen et~al.
+\newblock The atomic simulation environment: a {Python} library for working
+  with atoms.
+\newblock \emph{Journal of Physics: Condensed Matter}, 29:\penalty0 273002,
+  2017.
+\newblock \doi{10.1088/1361-648X/aa680e}.
+
+\bibitem[Perdew et~al.(1996)Perdew, Burke, and Ernzerhof]{PBE1996}
+John~P. Perdew, Kieron Burke, and Matthias Ernzerhof.
+\newblock Generalized gradient approximation made simple.
+\newblock \emph{Physical Review Letters}, 77:\penalty0 3865--3868, 1996.
+\newblock \doi{10.1103/PhysRevLett.77.3865}.
+
+\bibitem[Perdew et~al.(2008)Perdew, Ruzsinszky, Csonka, Vydrov, Scuseria,
+  Constantin, Zhou, and Burke]{PBEsol2008}
+John~P. Perdew, Adrienn Ruzsinszky, G{\'a}bor~I. Csonka, Oleg~A. Vydrov,
+  Gustavo~E. Scuseria, Lucian~A. Constantin, Xiaolan Zhou, and Kieron Burke.
+\newblock Restoring the density-gradient expansion for exchange in solids and
+  surfaces.
+\newblock \emph{Physical Review Letters}, 100:\penalty0 136406, 2008.
+\newblock \doi{10.1103/PhysRevLett.100.136406}.
+
+\bibitem[Prandini et~al.(2018)Prandini, Marrazzo, Castelli, Mounet, and
+  Marzari]{Prandini2018}
+Gianluca Prandini, Antimo Marrazzo, Ivano~E. Castelli, Nicolas Mounet, and
+  Nicola Marzari.
+\newblock Precision and efficiency in solid-state pseudopotential calculations.
+\newblock \emph{npj Computational Materials}, 4:\penalty0 72, 2018.
+\newblock \doi{10.1038/s41524-018-0127-2}.
+
+\bibitem[Dal~Corso(2014)]{DalCorso2014}
+Andrea Dal~Corso.
+\newblock Pseudopotentials periodic table: From {H} to {Pu}.
+\newblock \emph{Computational Materials Science}, 95:\penalty0 337--350, 2014.
+\newblock \doi{10.1016/j.commatsci.2014.07.043}.
+
+\bibitem[Marzari et~al.(1999)Marzari, Vanderbilt, De~Vita, and
+  Payne]{Marzari1999}
+Nicola Marzari, David Vanderbilt, Alessandro De~Vita, and M.~C. Payne.
+\newblock Thermal contraction and disordering of the {Al(110)} surface.
+\newblock \emph{Physical Review Letters}, 82:\penalty0 3296--3299, 1999.
+\newblock \doi{10.1103/PhysRevLett.82.3296}.
+
+\bibitem[Henkelman et~al.(2000)Henkelman, Uberuaga, and
+  J{\'o}nsson]{Henkelman2000}
+Graeme Henkelman, Blas~P. Uberuaga, and Hannes J{\'o}nsson.
+\newblock A climbing image nudged elastic band method for finding saddle points
+  and minimum energy paths.
+\newblock \emph{The Journal of Chemical Physics}, 113:\penalty0 9901--9904,
+  2000.
+\newblock \doi{10.1063/1.1329672}.
+
+\bibitem[Mantina et~al.(2009{\natexlab{b}})Mantina, Shang, Wang, Chen, and
+  Liu]{Mantina2009b}
+M.~Mantina, S.~L. Shang, Y.~Wang, L.~Q. Chen, and Z.~K. Liu.
+\newblock $3d$ transition metal impurities in aluminum: A first-principles
+  study.
+\newblock \emph{Physical Review B}, 80:\penalty0 184111, 2009{\natexlab{b}}.
+\newblock \doi{10.1103/PhysRevB.80.184111}.
+
+\bibitem[Kim et~al.(1999)Kim, Kim, and Suzuki]{Kim1999}
+Seong~Gyoon Kim, Won~Tae Kim, and Toshio Suzuki.
+\newblock Phase-field model for binary alloys.
+\newblock \emph{Physical Review E}, 60:\penalty0 7186--7197, 1999.
+\newblock \doi{10.1103/PhysRevE.60.7186}.
+
+\bibitem[Fetni(2026)]{FetniData2026}
+Seifallah Fetni.
+\newblock Extended {KKS} phase-field model of {Si} precipitation in {LPBF}
+  {AlSi10Mg}: simulation data.
+\newblock Zenodo, 2026.
+\newblock doi: 10.5281/zenodo.23300608.
+
+\end{thebibliography}

@@ -1,0 +1,10 @@
+.built_files
+__pycache__/
+.pytest_cache/
+.venv/
+kks/runs/**/*.npz
+kks/runs/**/log.txt
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out

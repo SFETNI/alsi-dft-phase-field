@@ -1,0 +1,41 @@
+{
+  "functional": "PBE",
+  "sites": 108,
+  "ecutwfc_Ry": 30.0,
+  "results": {
+    "4x4x4 relaxed": {
+      "E_f_vacancy_eV": 0.6592830669760588,
+      "dE_sol_Si_eV": 0.39609127383931764,
+      "E_b_Si_V_1nn_eV": -0.043205966969253495
+    },
+    "6x6x6 relaxed": {
+      "E_f_vacancy_eV": 0.6377176188252633,
+      "dE_sol_Si_eV": 0.4268641379722169,
+      "E_b_Si_V_1nn_eV": -0.05440032309707021
+    },
+    "6x6x6 at 4x4x4 geometry": {
+      "E_f_vacancy_eV": 0.6383159972174326,
+      "dE_sol_Si_eV": 0.4270574748707361,
+      "E_b_Si_V_1nn_eV": -0.05443787481635809
+    },
+    "8x8x8 at 6x6x6 geometry": {
+      "E_f_vacancy_eV": 0.650904303212883,
+      "dE_sol_Si_eV": 0.4214628604723032,
+      "E_b_Si_V_1nn_eV": -0.05446046026190743
+    }
+  },
+  "energies_eV": {
+    "6x6x6 at 4x4x4 geometry": {
+      "perfect": -58045.92382953198,
+      "vacancy": -57507.82325585391,
+      "si_sub": -57663.411530861275,
+      "si_vac_1nn": -57125.36539505802
+    },
+    "8x8x8 at 6x6x6 geometry": {
+      "perfect": -58045.936593712984,
+      "vacancy": -57507.82331354206,
+      "si_sub": -57663.42977146982,
+      "si_vac_1nn": -57125.37095175915
+    }
+  }
+}

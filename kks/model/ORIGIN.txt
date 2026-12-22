@@ -1,0 +1,2 @@
+Unmodified copy of SFETNI KKS repository, commit f086143f722b1af36d4bf6fbdaf34c6473b4ab98, taken 19 Dec 2026. One change: pf_kks/solver.py has the optional argument step_limit (largest stable step at each temperature, used
+for the vacancy annealing too). Without it the solver is the original one (checked in ../tests_kks.py).
