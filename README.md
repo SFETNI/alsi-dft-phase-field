@@ -3,19 +3,22 @@
 Si diffusion in fcc Al from density functional theory (PBE and PBEsol), propagated through a phase-field model of Si
 precipitation in AlSi10Mg heated from 400 to 700 K. Code, summaries and figures of the preprint of the same title.
 
-![Workflow, diffusivity, interface-reaction share and maps at 700 K](paper/figures/fig1_overview.png)
+![Workflow, diffusivity, kinetic length and maps at 700 K](paper/figures/fig1_overview.png)
 
 **Result in short.** The functional changes the Si diffusivity by a factor of 27 at 500 K, yet it moves precipitation by
-only a few kelvin, because the interface reaction limits growth during precipitation. Above 600 K diffusion takes over
-and the functional decides coarsening: with PBEsol almost no precipitate dissolves. The share of the interface reaction
-in the interface resistance of the phase-field model, computable from its inputs, tells in advance which regime applies.
+only a few kelvin, because the interface reaction limits growth during precipitation. Above 600 K diffusion gains weight
+and the functional matters for coarsening: with PBEsol 45 % more interface is left at 700 K than with PBE. About half of
+this comes from the calibration of the model's interface kinetics; with a corrected form 22 % remain. One length, computable
+from the model inputs, tells in advance which regime applies: the thickness of matrix whose diffusion resistance equals
+that of the interface reaction.
 
 | | PBE | PBEsol |
 |---|---|---|
 | Activation energy of Si diffusion (kJ/mol) | 109.2 | 122.7 |
 | Prefactor D0 (m²/s), assumed attempt frequency 10 THz, no entropies | 1.20e-6 | 1.13e-6 |
 | Temperature at which the matrix Si has dropped half way (K) | 513.1 to 513.3 | 516.4 to 516.6 |
-| Interface length per area at 700 K (1/µm) | 11.3 to 11.7 | 16.2 to 17.2 |
+| Interface length per area at 700 K (1/µm), model as calibrated | 11.3 to 11.7 | 16.2 to 17.2 |
+| The same with corrected interface kinetics, one run each | 10.4 | 12.7 |
 
 **Limits.** Two-dimensional simulations, one heating rate, precipitates present from the start. The diffusion
 prefactors rest on an assumed attempt frequency and zero entropies. No comparison with experiments.
@@ -31,7 +34,7 @@ prefactors rest on an assumed attempt frequency and zero entropies. No compariso
 | `kks/model/` | copy of the [KKS model](https://github.com/SFETNI/Extended-Kim-Kim-Suzuki-KKS--Phase-Field-model-for-prediction-of-Materials-Properties) with one small addition (`ORIGIN.txt`) |
 | `tests/` | tests of the DFT part; they need no Quantum ESPRESSO |
 
-The raw DFT inputs and outputs and the 16 simulations (about 2 GB) are archived separately; see `DATA.md`.
+The raw DFT inputs and outputs, the 16 simulations and four control runs (about 2.5 GB) are archived separately; see `DATA.md`.
 
 ## Check it
 

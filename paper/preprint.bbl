@@ -1,4 +1,4 @@
-\begin{thebibliography}{19}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -40,6 +40,46 @@ Joshua~J. Gabriel, Noah~H. Paulson, Thien~C. Duong, Francesca Tavazza,
 \newblock \emph{JOM}, 73:\penalty0 149--163, 2021.
 \newblock \doi{10.1007/s11837-020-04436-6}.
 
+\bibitem[Attari et~al.(2020)Attari, Honarmandi, Duong, Sauceda, Allaire, and
+  Arroyave]{Attari2020}
+Vahid Attari, Pejman Honarmandi, Thien Duong, Daniel~J. Sauceda, Douglas
+  Allaire, and Raymundo Arroyave.
+\newblock Uncertainty propagation in a multiscale {CALPHAD}-reinforced
+  elastochemical phase-field model.
+\newblock \emph{Acta Materialia}, 183:\penalty0 452--470, 2020.
+\newblock \doi{10.1016/j.actamat.2019.11.031}.
+
+\bibitem[Shang et~al.(2016)Shang, Zhou, Wang, Ross, Liu, Hu, Fang, Wang, and
+  Liu]{Shang2016}
+Shun-Li Shang, Bi-Cheng Zhou, William~Y. Wang, Austin~J. Ross, Xuan~L. Liu,
+  Yong-Jie Hu, Hua-Zhi Fang, Yi~Wang, and Zi-Kui Liu.
+\newblock A comprehensive first-principles study of pure elements: Vacancy
+  formation and migration energies and self-diffusion coefficients.
+\newblock \emph{Acta Materialia}, 109:\penalty0 128--141, 2016.
+\newblock \doi{10.1016/j.actamat.2016.02.031}.
+
+\bibitem[Medasani et~al.(2015)Medasani, Haranczyk, Canning, and
+  Asta]{Medasani2015}
+Bharat Medasani, Maciej Haranczyk, Andrew Canning, and Mark Asta.
+\newblock Vacancy formation energies in metals: A comparison of {MetaGGA} with
+  {LDA} and {GGA} exchange-correlation functionals.
+\newblock \emph{Computational Materials Science}, 101:\penalty0 96--107, 2015.
+\newblock \doi{10.1016/j.commatsci.2015.01.018}.
+
+\bibitem[Nazarov et~al.(2012)Nazarov, Hickel, and Neugebauer]{Nazarov2012}
+R.~Nazarov, T.~Hickel, and J.~Neugebauer.
+\newblock Vacancy formation energies in fcc metals: Influence of
+  exchange-correlation functionals and correction schemes.
+\newblock \emph{Physical Review B}, 85:\penalty0 144118, 2012.
+\newblock \doi{10.1103/PhysRevB.85.144118}.
+
+\bibitem[Sietsma and van~der Zwaag(2004)]{Sietsma2004}
+Jilt Sietsma and Sybrand van~der Zwaag.
+\newblock A concise model for mixed-mode phase transformations in the solid
+  state.
+\newblock \emph{Acta Materialia}, 52:\penalty0 4143--4152, 2004.
+\newblock \doi{10.1016/j.actamat.2004.05.027}.
+
 \bibitem[Fetni et~al.(2024)Fetni, Delahaye, Sep{\'u}lveda, Duch{\^e}ne,
   Habraken, and Mertens]{Fetni2024}
 Seifallah Fetni, Jocelyn Delahaye, H{\'e}ctor Sep{\'u}lveda, Laurent
@@ -55,6 +95,12 @@ I.~Ansara, A.~T. Dinsdale, and M.~H. Rand, editors.
 \newblock \emph{{COST} 507: Thermochemical database for light metal alloys},
   volume~2 of \emph{EUR 18499 EN}.
 \newblock Office for Official Publications of the European Communities, 1998.
+
+\bibitem[Fujikawa et~al.(1978)Fujikawa, Hirano, and Fukushima]{Fujikawa1978}
+Shin-ichiro Fujikawa, Ken-ichi Hirano, and Yoshiaki Fukushima.
+\newblock Diffusion of silicon in aluminum.
+\newblock \emph{Metallurgical Transactions A}, 9:\penalty0 1811--1815, 1978.
+\newblock \doi{10.1007/BF02663412}.
 
 \bibitem[Giannozzi et~al.(2009)]{Giannozzi2009}
 Paolo Giannozzi et~al.
@@ -145,5 +191,23 @@ Seifallah Fetni.
   {AlSi10Mg}: simulation data.
 \newblock Zenodo, 2026.
 \newblock doi: 10.5281/zenodo.23300608.
+
+\bibitem[Du et~al.(2003)Du, Chang, Huang, Gong, Jin, Xu, Yuan, Liu, He, and
+  Xie]{Du2003}
+Yong Du, Y.~A. Chang, Baiyun Huang, Weiping Gong, Zhanpeng Jin, Honghui Xu,
+  Zhaohui Yuan, Yong Liu, Yuehui He, and F.-Y. Xie.
+\newblock Diffusion coefficients of some solutes in fcc and liquid {Al}:
+  critical evaluation and correlation.
+\newblock \emph{Materials Science and Engineering: A}, 363:\penalty0 140--151,
+  2003.
+\newblock \doi{10.1016/S0921-5093(03)00624-5}.
+
+\bibitem[Hargather and O'Connell(2022)]{Hargather2022}
+Chelsey~Z. Hargather and John~M. O'Connell.
+\newblock A systematic first-principles study of computational parameters
+  affecting self-diffusion coefficients in {FCC} {Ag}, {Cu}, and {Ni}.
+\newblock \emph{Journal of Phase Equilibria and Diffusion}, 43:\penalty0
+  764--779, 2022.
+\newblock \doi{10.1007/s11669-022-00991-4}.
 
 \end{thebibliography}

@@ -8,8 +8,9 @@ authors:
     affiliation: "Center for the Transformation of Chemistry (CTC), Leipzig, Germany"
     orcid: "https://orcid.org/0000-0003-3615-627X"
 license: Apache-2.0
-doi: 10.5281/zenodo.25520760
+doi: 10.5281/zenodo.25559695
 repository-code: "https://github.com/SFETNI/alsi-dft-phase-field"
+version: 1.1.0
 keywords:
   - density functional theory
   - diffusion

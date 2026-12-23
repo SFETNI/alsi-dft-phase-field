@@ -28,8 +28,19 @@ Figures: `figures/kks_overview`, `figures/kks_ranking`; table: `figures/ranking.
    700 K PBE keeps about 15 % more interface than the model tables and PBEsol about 68 % more; the three ranges do not overlap.
    The PBE effect is small (half the time step alone changes the value by 5 %) and is not visible in the number dissolved.
    With the published prefactors PBE gives the same value as the model tables (9.6), PBEsol a larger one (13.3).
-5. Why: along the ramp the interface mobility makes up nearly all of the interface resistance up to about 550 K, and with PBEsol
-   only 6 % at 650 K (model tables 79 %, PBE 47 %; `../paper/figures/numbers.json`).
+5. Why: the kinetic length, the thickness of matrix with the same resistance as the interface reaction, is far larger than the distances in
+   the matrix (at most 115 nm) during precipitation. It falls below them at 531 K with PBEsol and at 604 K with PBE (`checks/kinetic_length.py`).
+6. Part of the coarsening effect comes from the calibration factor of the interface kinetics (next section).
+
+## Control runs of the interface calibration (23 Dec 2026)
+First arrangement, one run each (`checks/channel.py`; folder `runs/checks/channel735`).
+
+| Allen-Cahn coefficient | Interface length at 700 K (1/um): model tables, PBE, PBEsol | Half drop (K) | PBEsol against PBE |
+|---|---|---|---|
+| as calibrated | 9.7, 11.7, 17.0 | 513.2, 513.3, 516.6 | +45 % |
+| corrected | 9.4, 10.4, 12.7 | 513.1, 513.2, 515.2 | +22 % |
+
+With the PBEsol diffusivity only in the Cahn-Hilliard equation the interface length is 12.8 per um.
 
 ## Checks
 - Half the time step: 0.2 K in the half drop, 5 % in the interface length at 700 K, at most 0.016 at. % in the matrix Si, one precipitate at 700 K. Differences

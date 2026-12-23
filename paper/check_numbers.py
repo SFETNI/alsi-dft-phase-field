@@ -1,6 +1,6 @@
 """Recompute the numbers quoted in preprint.tex from the raw results and check that the text contains them.
 
-python paper/check_numbers.py   (needs numpy, scipy, numba; about half a minute). Exit code 1 if anything disagrees.
+python paper/check_numbers.py   (needs numpy, scipy, numba; about one minute). Exit code 1 if anything disagrees.
 --dft-only checks the DFT part alone and does not need the simulation data in kks/runs/full.
 Not covered: values taken from the literature, and the convergence tests of results/RESULTS.md (cutoff, 256 sites, solver comparison).
 """
@@ -14,11 +14,12 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-sys.path[:0] = [str(ROOT / "src"), str(ROOT / "kks"), str(ROOT / "kks" / "model"), str(HERE)]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "kks"), str(ROOT / "kks" / "model"), str(ROOT / "kks" / "checks"), str(HERE)]
 from alsi_dft import diffusion  # noqa: E402
 from figure_kks import load as load_run  # noqa: E402
 from losses import steps  # noqa: E402
-from make_figures import diffusivity, history, mobility_share  # noqa: E402
+from make_figures import MATRIX_DISTANCE, MEASURED, R, diffusivity, history, kinetic_length  # noqa: E402
+from kinetic_length import CALIBRATED, CORRECTED, OFFSET, flatness, matrix_distance, region_gap, screening_all  # noqa: E402
 from surface import at as surface  # noqa: E402
 
 TEX = re.sub(r"\s+", " ", (HERE / "preprint.tex").read_text(encoding="utf-8"))
@@ -92,6 +93,12 @@ if not (0.7 < min(q) and max(q) < 1.31):
     bad += 1
     print("BAD PBE-lit against tables", min(q), max(q))
 
+m = {k: [diffusivity(k, t) / (MEASURED[0] * np.exp(-MEASURED[1] / (R * t))) for t in MEASURED[2:]] for k in ("PBE", "PBEsol", "PBE-lit", "PBEsol-lit")}
+check("PBE below measurement", f"{1 / m['PBE'][0]:.1f} to {1 / m['PBE'][1]:.1f}", "a factor of 2.3 to 4.6 with the default prefactors")
+check("PBE-lit above measurement", f"{m['PBE-lit'][1]:.1f} to {m['PBE-lit'][0]:.1f}", "above them by 1.2 to 2.3")
+check("PBEsol below measurement", f"{1 / m['PBEsol'][0]:.0f} to {1 / m['PBEsol'][1]:.0f}", "PBEsol lies below them by 21 to 30")
+check("PBEsol-lit below measurement", f"{1 / m['PBEsol-lit'][0]:.1f} to {1 / m['PBEsol-lit'][1]:.1f}", "by 4.0 to 5.6, respectively")
+
 if DFT_ONLY:
     print("\nDFT numbers agree; phase-field part not checked" if not bad else f"\n{bad} problems")
     sys.exit(bool(bad))
@@ -131,14 +138,60 @@ for k, text in (("PBE-lit", r"\SI{9.6}{\per\micro\metre} for PBE"), ("PBEsol-lit
 at500 = {k: float(np.interp(500, *history(k)[:2])) for k in ("ref", "PBEsol", "no_excess_vacancies")}
 check("D ratio at 500 K", f"{at500['ref'] / at500['PBEsol']:.0f}", "44 times lower than in the reference")
 check("D ratio, no vacancies", f"{10 * round(at500['ref'] / at500['no_excess_vacancies'] / 10)}", "about 390 times lower")
-for k, t, text in (("PBEsol", 500, r"92\,\% (PBEsol)"), ("no_excess_vacancies", 500, r"falls to 57\,\%"), ("ref", 650, r"79\,\% for the reference"),
-                   ("PBE", 650, r"47\,\% for PBE"), ("PBEsol", 650, r"6\,\% for PBEsol")):
-    check(f"mobility share {k} {t} K", f"{100 * mobility_share(k, float(t)):.0f}", text)
-sh = {k: [mobility_share(k, float(t)) for t in (550, 600, 650)] for k in ("PBE", "PBEsol")}
-check("crossover PBEsol 550 to 600 K", "550" if sh["PBEsol"][0] > 0.5 > sh["PBEsol"][1] else "?", r"between 550 and \SI{600}{K} with PBEsol")
-check("crossover PBE 600 to 650 K", "600" if sh["PBE"][1] > 0.5 > sh["PBE"][2] else "?", r"between 600 and \SI{650}{K} with PBE")
-ref_min = min(mobility_share("ref", float(t)) for t in np.linspace(410, 695, 286))
-check("reference share above 78 %", "78" if 0.78 <= ref_min < 0.79 else f"? {ref_min:.3f}", r"it stays above 78\,\%")
+r = matrix_distance()
+check("matrix distance, mean", f"{r.mean():.0f}", r"on average \SI{37}{nm}")
+check("matrix distance, largest", f"{r.max():.0f}", r"at most \SI{115}{nm} from the nearest precipitate")
+assert round(r.max()) == MATRIX_DISTANCE
+lam = {(k, t): float(kinetic_length(k, float(t))) * 1e9 for k in ("ref", "PBE", "PBEsol", "no_excess_vacancies") for t in (500, 650)}
+check("kinetic length ref 500 K", f"{lam['ref', 500] / 1e3:.0f}", r"$\Lambda$ is \SI{18}{\micro\metre} for the reference")
+check("kinetic length PBE 500 K", f"{lam['PBE', 500] / 1e3:.1f}", r"\SI{6.7}{\micro\metre} for PBE and")
+check("kinetic length PBEsol 500 K", f"{lam['PBEsol', 500] / 1e3:.2f}", r"\SI{0.42}{\micro\metre} for PBEsol")
+check("kinetic length no vacancies", f"{lam['no_excess_vacancies', 500]:.0f}", r"its $\Lambda$ of \SI{48}{nm}")
+check("kinetic length 650 K", f"{lam['ref', 650]:.0f}, {lam['PBE', 650]:.0f} and \\SI{{{lam['PBEsol', 650]:.1f}}}{{nm}}", r"$\Lambda$ is 136, 32 and \SI{2.4}{nm}")
+t = np.linspace(410, 699, 2891)
+for k, text in (("PBEsol", r"\SI{531}{K} with PBEsol"), ("PBE", r"\SI{604}{K} with PBE,")):
+    check(f"below 115 nm {k}", f"{t[np.argmax(kinetic_length(k, t) < 115e-9)]:.0f}", text)
+check("reference stays above", "above" if kinetic_length("ref", t).min() > 115e-9 else "?", "the reference stays above this value throughout")
+f = {k: 100 * flatness(k, 510) for k in ("ref", "PBE", "PBEsol")}
+check("flat matrix ref, PBE", f"{f['PBE']:.0f} to {f['ref']:.0f}", r"the ratio is 99 to 100\,\% for the reference and PBE")
+check("flat matrix PBEsol", f"{f['PBEsol']:.0f}", r"but 78\,\% for PBEsol")
+CONTROL = ROOT / "kks/runs/checks/channel735"
+if (CONTROL / "cons_PBE" / "history.npz").exists():
+    C = {k: load_run(f"../checks/channel735/{k}") for k in ("cons_ref", "cons_PBE", "cons_PBEsol", "flux_PBEsol")}
+    check("correction as matrix thickness", f"{OFFSET:.0f}", r"\SI{36}{nm} of additional matrix")
+    c = {k: v["half"] for k, v in C.items()}
+    text = r"is \SI{%.1f}{K} for the reference, \SI{%.1f}{K} for PBE and \SI{%.1f}{K} for PBEsol. Coarsening" % (c["cons_ref"], c["cons_PBE"], c["cons_PBEsol"])
+    check("control runs, half-way", text, text)
+    c = {k: v["surface"] for k, v in C.items()}
+    for k, text in (("ref", "from %.1f to \\SI{%.1f}{\\per\\micro\\metre} for the reference"), ("PBE", "from %.1f to \\SI{%.1f}{\\per\\micro\\metre} for PBE and"),
+                    ("PBEsol", "from %.1f to \\SI{%.1f}{\\per\\micro\\metre} for PBEsol")):
+        text %= (load(k)["surface"], c["cons_" + k])
+        check(f"control runs, interface {k}", text, text)
+    text = r"PBEsol then leaves %.0f\,\%% more interface than PBE instead of %.0f\,\%%, and %.0f\,\%% more than the reference instead of %.0f\,\%%" % tuple(
+        100 * (v - 1) for v in (c["cons_PBEsol"] / c["cons_PBE"], load("PBEsol")["surface"] / load("PBE")["surface"],
+                                c["cons_PBEsol"] / c["cons_ref"], load("PBEsol")["surface"] / load("ref")["surface"]))
+    check("control runs, differences", text, text)
+    gap = f"{100 * (c['cons_PBEsol'] / c['cons_PBE'] - 1):.0f}"
+    check("control runs, abstract", gap, r"or 22\,\% when the thin-interface correction")
+    check("control runs, conclusions", gap, r"without it, 22\,\% remain")
+    rows, d = screening_all()
+    q = np.vstack([rows[k] for k in CALIBRATED])
+    q = q[q[:, 3] > 37]
+    error = np.sqrt(np.mean(((q[:, 1] + OFFSET) / (q[:, 1] + OFFSET + d) - q[:, 2]) ** 2))
+    check("screening, cases", {8: "eight"}.get(len(CALIBRATED), "?"), "collects this ratio for eight cases")
+    check("screening, distance", f"{d:.0f}", r"$d=\SI{89}{nm}$, describes all cases")
+    check("screening, deviation", f"{error:.3f}", "deviation of 0.014")
+    check("screening, range of Lambda", "almost four" if 3.7 < np.log10(q[:, 1].max() / q[:, 1].min()) < 4 else "?", "over almost four orders of magnitude")
+    check("screening, distance in the map", f"{region_gap():.0f}", r"\SI{96}{nm} measured in the initial map")
+    control = np.vstack([rows[k] for k in CORRECTED])
+    control = control[control[:, 3] > 37]
+    error = np.sqrt(np.mean((control[:, 1] / (control[:, 1] + d) - control[:, 2]) ** 2))
+    check("screening, control runs", "same" if error < 0.02 else f"? {error:.3f}", r"with $\delta=0$ and the same $d$")
+    check("control run, matrix diffusion only", f"{c['flux_PBEsol']:.1f}", r"(\SI{12.8}{\per\micro\metre})")
+    check("control runs, dissolved", {3: "Three"}.get(C["cons_PBEsol"]["dissolved"], "?"), "Three precipitates now dissolve with PBEsol")
+    check("control runs, dissolved ref", str(C["cons_ref"]["dissolved"]), "against 12 in the reference")
+else:
+    print("--  control runs of the interface calibration not found; their numbers are not checked")
 x, y = load("ref"), load("ref_half_step")
 check("half step, temperature", f"{abs(x['half'] - y['half']):.1f}", r"changes $\Thalf$ by \SI{0.2}{K}")
 delay = np.mean([q["half"] for q in G["PBEsol"]]) - np.mean([q["half"] for q in G["ref"]])

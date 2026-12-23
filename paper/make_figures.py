@@ -1,10 +1,11 @@
 """All figures of the preprint and the numbers quoted with them (phase-field environment, about one minute).
 
-Fig. 1 fig1_overview   workflow, Si diffusivity, share of the interface reaction in the interface resistance, maps at 700 K
+Fig. 1 fig1_overview   workflow, Si diffusivity, kinetic length of the interface reaction, maps at 700 K
 Fig. 2 fig2_evolution  matrix Si and interface length per area during heating
 Fig. 3 fig3_maps       Si maps at 500, 600 and 700 K
 Fig. 4 fig4_ranking    effect of every input on three measures
-Reads results/ and kks/runs/full only; writes paper/figures/ (PDF, PNG, numbers.json, series.json).
+Fig. 5 fig5_criterion  test of the kinetic length on the maps; interface length with and without the enlarged correction
+Reads results/, kks/runs/full and, for Fig. 5, kks/runs/checks/channel735; writes paper/figures/ (PDF, PNG, numbers.json, series.json).
 """
 import json
 import sys
@@ -33,6 +34,8 @@ TAB = MaterialTables.from_npz(KKS / "model" / "data" / "inputs" / "final_export.
 DIFF = {"KKS": "ref", "PBE": "PBE", "PBE-lit": "PBE-lit", "PBEsol": "PBEsol", "PBEsol-lit": "PBEsol-lit"}
 SI_MAP = LinearSegmentedColormap.from_list("si", ["#ffffff", "#b9c6d4", ps.SI_DARK])
 SIDE = 735 * DX * 1e9                      # nm
+MATRIX_DISTANCE = 115                      # nm, largest distance of a matrix point to a precipitate at 400 K (check_numbers.py)
+MEASURED = (2.02e-4, 136e3, 753, 893)      # Si in Al: D0 (m2/s), Q (J/mol), range (K); Fujikawa et al. 1978
 
 
 def diffusivity(name, T):
@@ -55,6 +58,13 @@ def mobility_share(run, T, factor=1.0):
     b = np.sqrt(k2) * (19 / 30) / V * 2 * A * (xe - 0.9999) ** 2 / (D * np.sqrt(2 * w))
     assert np.allclose(0.01 * g / k2 / (a + b), L, rtol=2e-2), run
     return a / (a + b)
+
+
+def kinetic_length(run, T, factor=1.0, f_L=0.01):
+    """Lambda (m): thickness of matrix with the resistance of the interface reaction, Vm D / (f_L M G'' dX^2); D from the run."""
+    Th, Dh, _ = history(run)
+    A, V, xe = (TAB.at(T, q) for q in ("A_alp", "Vm", "X_Si_fcc"))
+    return np.interp(T, Th, Dh) * V / (f_L * factor * kinetics.interface_mobility(T, 5.60e-8, 1.10e5) * 2 * A * (xe - 0.9999) ** 2)
 
 
 def si_map(run, T):
@@ -171,9 +181,9 @@ def figure1(Q, interface700):
         a.text(58.5, yy, name, fontsize=7, va="center")
         a.text(84, yy, f"{Q[k]:.1f}", fontsize=7, va="center", ha="right")
     arrow(a, 86.5, 91.5, y + h / 2)
-    box(a, 92, y, 36, h, "Phase-field interface")
+    box(a, 92, y, 36, h, "Phase-field model")
     a.text(94, y + h - 7, "two resistances in series", fontsize=6.5, color=ps.SOFT, va="top")
-    for x, lab, sub in ((96, "$1/M$", "interface\nreaction"), (113, "$\\propto 1/D$", "diffusion")):
+    for x, lab, sub in ((96, "$1/M$", "interface\nreaction"), (113, "$\\propto 1/D$", "matrix\ndiffusion")):
         a.add_patch(Rectangle((x, y + 18), 12, 7, fc="white", ec=ps.INK, lw=0.8))
         a.text(x + 6, y + 21.5, lab, ha="center", va="center", fontsize=7)
         a.text(x + 6, y + 16.5, sub, ha="center", va="top", fontsize=6.5, color=ps.SOFT, linespacing=1.0)
@@ -194,12 +204,14 @@ def figure1(Q, interface700):
     for k in ("KKS", "PBE", "PBEsol", "PBE-lit", "PBEsol-lit"):
         name, c, ls = ps.CASES[DIFF[k]]
         b.semilogy(1000 / T, diffusivity(k, T), color=c, ls=ls, lw=1.4 if ls == "-" else 1.0)
+    Tm = np.linspace(MEASURED[2], MEASURED[3], 20)
+    b.semilogy(1000 / Tm, MEASURED[0] * np.exp(-MEASURED[1] / (R * Tm)), color="#009e73", lw=3.2, alpha=0.75, solid_capstyle="butt", zorder=1)
     b.axvspan(1000 / 700, 1000 / 400, color=ps.BAND, lw=0, zorder=0)
     b.text(1000 / 550, 4e-12, "heating 400–700 K", ha="center", va="top", fontsize=6.5, color=ps.SOFT)
     ticks = [900, 700, 600, 500, 400]
     b.set_xticks([1000 / t for t in ticks], [str(t) for t in ticks])
     b.set_xlim(1000 / 920, 1000 / 390)
-    b.set_ylim(1e-23, 1e-11)
+    b.set_ylim(1e-25, 1e-11)
     b.set_xlabel("Temperature (K), inverse scale")
     b.set_ylabel("Si diffusivity (m²/s)", labelpad=0.5)
     x5 = 1000 / 500
@@ -208,32 +220,35 @@ def figure1(Q, interface700):
     b.text(x5 - 0.03, d2 / 3, f"×{d1 / d2:.0f} at 500 K", fontsize=6.5, va="top", ha="right")
     from matplotlib.lines import Line2D
     hs = [Line2D([], [], color=ps.CASES[k][1], ls=ls, lw=1.2) for k, ls in (("ref", "-"), ("PBE", "-"), ("PBEsol", "-"), ("PBE", "--"))]
-    b.legend(hs, ["Reference", "PBE", "PBEsol", "published prefactors"], loc="lower left", handlelength=1.8,
+    hs.append(Line2D([], [], color="#009e73", lw=3.2, alpha=0.75))
+    b.legend(hs, ["Reference", "PBE", "PBEsol", "published prefactors", "measured"], loc="lower left", handlelength=1.8,
              borderaxespad=0.2)
     ps.grid(b)
     ps.tag(b, "b", "Diffusivity")
 
-    # c: share of the interface reaction
+    # c: kinetic length
     c = axes(70, 10, 47, 62)
-    T = np.linspace(410, 695, 200)
-    for run in ("ref", "PBE", "PBEsol"):
+    T = np.linspace(410, 699, 300)
+    for run in ("ref", "PBE", "PBEsol", "no_excess_vacancies"):
         name, col, _ = ps.CASES[run]
-        y_ = 100 * mobility_share(run, T)
-        c.plot(T, y_, color=col)
-        c.text(700, y_[-1], name, color=col, fontsize=6.5, va="center", ha="left")
+        c.semilogy(T, kinetic_length(run, T) * 1e9, color=col, lw=1.0 if run == "no_excess_vacancies" else 1.4)
+    c.text(520, 1.6e4, "Reference", color=ps.CASES["ref"][1], fontsize=6.5)
+    c.text(462, 5e3, "PBE", color=ps.CASES["PBE"][1], fontsize=6.5)
+    c.text(411, 800, "PBEsol", color=ps.CASES["PBEsol"][1], fontsize=6.5)
+    c.text(405, 14, "No excess\nvacancies", color=ps.CASES["no_excess_vacancies"][1], fontsize=6.5, va="top", linespacing=1.0)
     c.axvspan(450, 580, color=ps.BAND, lw=0, zorder=0)
     c.axvspan(600, 700, color=ps.BAND, lw=0, zorder=0)
-    c.text(515, 3, "precipitation", ha="center", fontsize=6.5, color=ps.SOFT)
-    c.text(650, 3, "coarsening", ha="center", fontsize=6.5, color=ps.SOFT)
-    c.axhline(50, color=ps.FAINT, lw=0.6, ls=(0, (3, 2)))
-    c.text(404, 53, "reaction-limited", fontsize=6.5, color=ps.SOFT, va="bottom")
-    c.text(404, 47, "diffusion-limited", fontsize=6.5, color=ps.SOFT, va="top")
+    c.text(515, 1.2, "precipitation", ha="center", fontsize=6.5, color=ps.SOFT)
+    c.text(650, 1.2, "coarsening", ha="center", fontsize=6.5, color=ps.SOFT)
+    c.axhline(MATRIX_DISTANCE, color=ps.INK, lw=0.7, ls=(0, (3, 2)))
+    c.text(697, 1.6e5, "interface\nreaction limits", fontsize=6.5, color=ps.SOFT, va="top", ha="right", linespacing=1.0)
+    c.text(404, 130, "largest\nmatrix distance", fontsize=6.5, color=ps.INK, va="bottom", linespacing=1.0)
     c.set_xlim(400, 700)
-    c.set_ylim(0, 102)
+    c.set_ylim(1, 3e5)
     c.set_xlabel("Temperature (K), heating at 20 K/min")
-    c.set_ylabel("Interface-reaction share $\\phi_M$ (%)")
+    c.set_ylabel("Kinetic length $\\Lambda$ (nm)", labelpad=0.5)
     ps.grid(c)
-    ps.tag(c, "c", "What limits the interface")
+    ps.tag(c, "c", "What limits growth")
 
     # d: maps at 700 K
     for i, run in enumerate(("PBE", "PBEsol")):
@@ -365,6 +380,54 @@ def figure4(data):
     ps.save(fig, OUT / "fig4_ranking")
 
 
+# ---------------------------------------------------------------- Fig. 5: test of the criterion
+def figure5(series):
+    sys.path.insert(0, str(KKS / "checks"))
+    from kinetic_length import CONTROL, CORRECTED, OFFSET, screening_all
+    rows, d = screening_all()
+    fig, (a, b) = plt.subplots(1, 2, figsize=ps.mm(ps.TEXT_WIDTH, 74), constrained_layout=True, width_ratios=(1.25, 1))
+    x = np.logspace(0.3, 5.4, 400)
+    a.plot(x, (x + OFFSET) / (x + OFFSET + d), color=ps.FAINT, lw=1.2, zorder=1)
+    a.plot(x, x / (x + d), color=ps.FAINT, lw=1.2, ls=(0, (4, 2)), zorder=1)
+    a.text(2.3, 0.42, "as calibrated", fontsize=6.5, color=ps.SOFT, ha="left", va="bottom")
+    a.text(50, 0.325, "corrected", fontsize=6.5, color=ps.SOFT, ha="left", va="center")
+    marks = {"PBE-lit": "D", "PBEsol-lit": "D", "mobility3": "s", "PBEsol_mobility3": "s"}
+    for k, q in rows.items():
+        base = k.replace(CONTROL, "")
+        m, col = "^" if k in CORRECTED else marks.get(k, "o"), ps.INK if k == "mobility3" else ps.CASES[base][1]
+        slow = q[:, 3] < 37                                            # Si has not yet diffused over the mean matrix distance
+        a.plot(q[~slow, 1], q[~slow, 2], m, ms=4.2, color=col, mec="white", mew=0.5, zorder=3)
+        a.plot(q[slow, 1], q[slow, 2], m, ms=3.6, color="white", mec=col, mew=0.7, zorder=2)
+    a.set_xscale("log")
+    a.set_xlim(2, 2.5e5)
+    a.set_ylim(0.2, 1.05)
+    a.set_xlabel("Kinetic length $\\Lambda$ (nm)")
+    a.set_ylabel("Supersaturation at the precipitates,\nrelative to the far matrix")
+    handles = [plt.Line2D([], [], marker="o", ls="", color=c, mec="white", mew=0.5, label=n) for c, n in
+               ((ps.INK, "Reference"), (ps.BLUE, "PBE"), (ps.ORANGE, "PBEsol"), (ps.PURPLE, "No excess vacancies"))]
+    handles += [plt.Line2D([], [], marker=m, ls="", color=ps.SOFT, mec="white", mew=0.5, label=n) for m, n in
+                (("D", "Published prefactors"), ("s", "Mobility ×3"), ("^", "Corrected $L$"))]
+    a.legend(handles=handles, loc="lower right", handletextpad=0.2, labelspacing=0.3, borderaxespad=0.2)
+    ps.grid(a)
+    ps.tag(a, "a", "Test of the kinetic length")
+    b.axvspan(600, 700, color=ps.BAND, lw=0, zorder=0)
+    for k in ("PBEsol", "PBE", "ref"):
+        name, col, _ = ps.CASES[k]
+        b.plot(*series[k], color=col)
+        T, y = interface_series(CONTROL + k)
+        b.plot(T, y, color=col, ls=(0, (4, 2)))
+        b.text(703, series[k][1][-1], name, color=col, fontsize=6.5, va="center", clip_on=False)
+    b.legend(handles=[plt.Line2D([], [], color=ps.SOFT, label="as calibrated"), plt.Line2D([], [], color=ps.SOFT, ls=(0, (4, 2)), label="corrected $L$")],
+             loc="lower left", handlelength=2.4)
+    b.set_xlim(500, 700)
+    b.set_ylim(6, 24)
+    b.set_xlabel("Temperature (K), heating at 20 K/min")
+    b.set_ylabel("Interface length per area $\\ell$ (µm⁻¹)")
+    ps.grid(b)
+    ps.tag(b, "b", "Share of the calibration")
+    ps.save(fig, OUT / "fig5_criterion")
+
+
 def main():
     ps.use()
     OUT.mkdir(exist_ok=True)
@@ -380,6 +443,7 @@ def main():
     figure2(runs, series)
     figure3(interface700)
     figure4(data)
+    figure5(series)
     (OUT / "series.json").write_text(json.dumps({n: {"T": s[0].round(2).tolist(), "interface_per_um": s[1].round(4).tolist()}
                                                  for n, s in series.items()}, indent=0))
     T = np.array([450, 500, 550, 600, 650, 690.0])
@@ -387,6 +451,8 @@ def main():
     out["D_in_run"] = {r: np.interp(T, *history(r)[:2]).tolist() for r in ("ref", "PBE", "PBEsol", "PBE-lit", "PBEsol-lit", "no_excess_vacancies")}
     out["mobility_share"] = {r: mobility_share(r, T, f).tolist() for r, f in
                              (("ref", 1), ("PBE", 1), ("PBEsol", 1), ("PBEsol-lit", 1), ("mobility3", 3), ("PBEsol_mobility3", 3), ("no_excess_vacancies", 1))}
+    out["kinetic_length_nm"] = {r: (kinetic_length(r, T, f) * 1e9).tolist() for r, f in
+                                (("ref", 1), ("PBE", 1), ("PBEsol", 1), ("PBE-lit", 1), ("PBEsol-lit", 1), ("mobility3", 3), ("PBEsol_mobility3", 3), ("no_excess_vacancies", 1))}
     out["interface_energy_J_m2"] = TAB.at(T, "gamma").tolist()
     (OUT / "numbers.json").write_text(json.dumps(out, indent=1))
     for k, v in out.items():
